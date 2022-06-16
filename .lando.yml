@@ -1,0 +1,5 @@
+name: opendevshop
+recipe: drupal7
+config:
+  webroot: ./src/DevShop/Control/web
+  drush: false
