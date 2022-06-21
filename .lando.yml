@@ -1,12 +1,12 @@
-name: opendevshop
+name: devshop
 recipe: drupal7
 config:
   webroot: ./src/DevShop/Control/web
   drush: false
 proxy:
   appserver:
-    - opendevshop.lndo.site
-    - "*.opendevshop.lndo.site"
+    - devshop.local.computer
+    - "*.devshop.local.computer"
 tooling:
   drush:
     dir: /app/vendor/drush/drush
