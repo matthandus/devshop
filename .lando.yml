@@ -7,6 +7,11 @@ proxy:
   appserver:
     - devshop.local.computer
     - "*.devshop.local.computer"
+services:
+  appserver:
+    build:
+      - mkdir -p /app/aegir-home/.drush/commands
+      - mkdir -p /app/aegir-home/test-artifacts
 tooling:
   drush:
     dir: /app/vendor/drush/drush
