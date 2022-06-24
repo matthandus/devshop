@@ -1,8 +1,7 @@
-#!/bin/sh
-echo "---
+---
 # DevShop Ansible Static Inventory File
 # -------------------------------------
-# You may add edit this inventory file as you wish, or to additional files in /etc/ansible/group_vars or /etc/ansible/host_vars
+# You may add edit this inventory file as you wish, or make files in /etc/ansible/group_vars or /etc/ansible/host_vars
 # Run 'devshop-ansible-playbook' as root after changing this file to apply the configuration.
 devshop_server:
   hosts:
@@ -14,4 +13,4 @@ devshop_server:
     server_hostname: devshop.local.computer
     devshop_cli_path: /app
     aegir_server_webserver: apache
-    aegir_user_uid: 12345" > /etc/ansible/hosts
+    aegir_user_uid: 12345
