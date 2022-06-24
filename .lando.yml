@@ -18,7 +18,7 @@ services:
       - cp /app/ansible.cfg /etc/ansible/ansible.cfg
       - cp -R /app/roles/* /etc/ansible/roles
       - apt update
-      - apt install ansible -y
+      - apt install ansible sudo -y
       - /app/scripts/ansible_prepare_server_inventory.sh
       - cp /app/roles/devshop.server/play.yml /etc/ansible/play.yml
       - /app/scripts/devshop-ansible-playbook
