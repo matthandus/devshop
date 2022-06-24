@@ -20,7 +20,6 @@ services:
       - cp /app/hosts /etc/ansible/hosts
       - apt update
       - apt install ansible sudo -y
-      - /app/scripts/ansible_prepare_server_inventory.sh
       - cp /app/roles/devshop.server/play.yml /etc/ansible/play.yml
       - /app/scripts/devshop-ansible-playbook
 tooling:
