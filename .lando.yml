@@ -20,8 +20,22 @@ services:
       - cp /app/hosts /etc/ansible/hosts
       - apt update
       - apt install ansible sudo -y
+      - ansible-galaxy install geerlingguy.apache
+      - ansible-galaxy install geerlingguy.composer
+      - ansible-galaxy install geerlingguy.drush
+      - ansible-galaxy install geerlingguy.git
+      - ansible-galaxy install geerlingguy.mysql
+      - ansible-galaxy install geerlingguy.nginx
+      - ansible-galaxy install geerlingguy.php
+      - ansible-galaxy install geerlingguy.php-mysql
+      - ansible-galaxy install git+https://github.com/opendevshop/ansible-role-aegir-user.git
+      - ansible-galaxy install git+https://github.com/opendevshop/ansible-role-aegir-apache.git
+      - ansible-galaxy install git+https://github.com/opendevshop/ansible-role-aegir-nginx.git
       - cp /app/roles/devshop.server/play.yml /etc/ansible/play.yml
-      - /app/scripts/devshop-ansible-playbook
+      #- /app/scripts/devshop-ansible-playbook
+    run:
+      - cd /app/src/DevShop/Control/web && drush si devmaster --db-url=mysql://drupal7:drupal7@database/drupal7 -y
+      - drush @self uli --uri=http://devshop.local.computer
 tooling:
   drush:
     dir: /app/vendor/drush/drush
