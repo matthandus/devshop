@@ -9,6 +9,8 @@ proxy:
     - "*.devshop.local.computer"
 services:
   appserver:
+    overrides:
+      image: ubuntu/bionic
     build:
       - mkdir -p /app/aegir-home/.drush/commands
       - mkdir -p /app/aegir-home/test-artifacts
@@ -19,7 +21,7 @@ services:
       - cp -R /app/roles/* /etc/ansible/roles
       - cp /app/hosts /etc/ansible/hosts
       - apt update
-      - apt install ansible sudo -y
+      - apt install ansible -y
       - ansible-galaxy install geerlingguy.apache
       - ansible-galaxy install geerlingguy.composer
       - ansible-galaxy install geerlingguy.drush
