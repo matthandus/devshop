@@ -10,7 +10,7 @@ proxy:
 services:
   appserver:
     overrides:
-      image: ubuntu:bionic
+      image: devshop/server:latest
     build:
       - mkdir -p /app/aegir-home/.drush/commands
       - mkdir -p /app/aegir-home/test-artifacts
@@ -37,7 +37,7 @@ services:
       #- /app/scripts/devshop-ansible-playbook
     run:
       - cd /app/src/DevShop/Control/web && drush si devmaster --db-url=mysql://drupal7:drupal7@database/drupal7 -y
-      - drush @self uli --uri=http://devshop.local.computer
+      - drush uli --uri=http://devshop.local.computer
 tooling:
   drush:
     dir: /app/vendor/drush/drush
