@@ -10,7 +10,7 @@ proxy:
 services:
   appserver:
     overrides:
-      image: ubuntu/bionic
+      image: ubuntu:bionic
     build:
       - mkdir -p /app/aegir-home/.drush/commands
       - mkdir -p /app/aegir-home/test-artifacts
